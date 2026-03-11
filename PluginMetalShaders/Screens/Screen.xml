@@ -1,0 +1,10 @@
+<body>
+    <navigationstack>
+    <list navigationTitle="Metal Shaders">
+        <navigationlink destination="resource:ColorEffects">Color Effects</navigationlink>
+        <navigationlink destination="resource:LayerEffects">Layer Effects</navigationlink>
+        <navigationlink destination="resource:DistortionEffects">Distortion Effects</navigationlink>
+        <navigationlink destination="resource:Test">Test</navigationlink>
+    </list>
+    </navigationstack>
+</body>

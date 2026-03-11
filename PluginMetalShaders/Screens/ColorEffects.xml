@@ -1,0 +1,24 @@
+<body>
+    <scrollview navigationTitle="Color Effects">
+    <lazyvgrid columns="2">
+        <customview src="cell" shaderFunc="greascale" preview="shaderFunc:grayscale"/>
+        <customview src="cell" shaderFunc="invert" preview="shaderFunc:invert"/>
+        <customview src="cell" shaderFunc="sepia" preview="shaderFunc:sepia"/>
+        <customview src="cell" shaderFunc="posterize" preview="shaderFunc:posterize"/>
+        <customview src="cell" shaderFunc="neon" preview="shaderFunc:neon"/>
+        <customview src="cell" shaderFunc="thermal" preview="shaderFunc:thermal"/>
+        <customview src="cell" shaderFunc="saturate" preview="shaderFunc:saturate"/>
+        <customview src="cell" shaderFunc="desaturate" preview="shaderFunc:desaturate"/>
+        <customview src="cell" shaderFunc="vignette" preview="shaderFunc:vignette;shaderArgs:[float2:90,90;float:100]"/>
+        
+    </lazyvgrid>
+    </scrollview>
+    
+    <customview id="cell" shaderFunc="$shaderFunc">
+        <zstack>
+        <image resizable="" scaledToFit="" colorEffect="$preview" >Image</image>
+        <text padding="" background="orange">$shaderFunc</text>
+        </zstack>
+    </customview>
+
+</body>

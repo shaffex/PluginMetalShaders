@@ -1,0 +1,55 @@
+<body>
+    <scrollview navigationTitle="Layer Effects">
+    <lazyvgrid columns="2">
+        <customview src="cell" shaderFunc="emboss" preview="shaderFunc:emboss;shaderArgs:[float:1.5]"/>
+        <customview src="cell" shaderFunc="edgeDetect" preview="shaderFunc:edgeDetect;shaderArgs:[float:2.5]"/>
+        <customview src="cell" shaderFunc="softBlur" preview="shaderFunc:softBlur;shaderArgs:[float:2.5]"/>
+        <customview src="cell" shaderFunc="boxBlur" preview="shaderFunc:boxBlur;shaderArgs:[float:7.5]"/>
+        <customview src="cell" shaderFunc="gaussianBlur" preview="shaderFunc:gaussianBlur;shaderArgs:[float:7.5]"/>
+        <customview src="cell" shaderFunc="sharpen" preview="shaderFunc:sharpen;shaderArgs:[float:2.0]"/>
+        <customview src="cell" shaderFunc="frostedGlass" preview="shaderFunc:frostedGlass;shaderArgs:[float:3.0]"/>
+        <customview src="cell" shaderFunc="chromaticAberration" preview="shaderFunc:chromaticAberration;shaderArgs:[float:4.0]"/>
+        <customview src="cell" shaderFunc="glow" preview="shaderFunc:glow;shaderArgs:[float:8.0;float:1.5]"/>
+        <customview src="cell" shaderFunc="motionBlurX" preview="shaderFunc:motionBlurX;shaderArgs:[float:7.5]"/>
+        <customview src="cell" shaderFunc="smear" preview="shaderFunc:smear;shaderArgs:[float:5.0]"/>
+        <customview src="cell" shaderFunc="scanline" preview="shaderFunc:scanline;shaderArgs:[float:7.5]"/>
+    </lazyvgrid>
+    </scrollview>
+    
+    <customview id="cell" shaderFunc="$shaderFunc">
+        <navigationlink destination="$shaderFunc">emboss>
+        <zstack>
+        <image resizable="" scaledToFit="" layerEffect="$preview" >Image</image>
+        <text padding="" background="orange">$shaderFunc</text>
+        </zstack>
+        </navigationlink>
+    </customview>
+
+    <customview id="shaderArgFloat">
+        <vstack navigationTitle="$shaderFunc" onAppear="setDouble:valueFloat1=$startValue">
+        <text font="caption">$shaderConfig</text>
+        <text>$shaderFunc</text>
+        <image resizable="" scaledToFit="" layerEffect="$shaderConfig">Image</image>
+        <text font="caption">$valueFloat1</text>
+        <slider padding="horizontal" key="valueFloat1" value="0" range="$range"></slider>
+        </vstack>
+    </customview>
+    
+    <customview id="defaultShaderArgFloat" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:10;type:double" startValue="1.5"/>
+    <customview id="emboss" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:10;type:double" startValue="1.5"/>
+    <customview id="edgeDetect" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:77;type:double" startValue="7.5"/>
+    <customview id="softBlur" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:77;type:double" startValue="7.5"/>
+    <customview id="boxBlur" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:77;type:double" startValue="7.5"/>
+    <customview id="gaussianBlur" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:77;type:double" startValue="7.5"/>
+    <customview id="sharpen" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:10;type:double" startValue="2.0"/>
+    <customview id="frostedGlass" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:20;type:double" startValue="3.0"/>
+    <customview id="chromaticAberration" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:20;type:double" startValue="4.0"/>
+    <customview id="glow" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1;float:1.5]" range="from:0;to:30;type:double" startValue="8.0"/>
+    <customview id="motioonBlurX" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:77;type:double" startValue="7.5"/>
+    <customview id="smear" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:30;type:double" startValue="5.0"/>
+    <customview id="scanline" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float:$valueFloat1]" range="from:0;to:15;type:double" startValue="6.0"/>
+
+    
+
+    
+</body>

@@ -1,0 +1,42 @@
+<body>
+    <scrollview navigationTitle="Distortion Effects">
+    <lazyvgrid columns="2">
+        <customview src="cell" shaderFunc="fisheye" preview="shaderFunc:fisheye;shaderArgs:[boundingRect]"/>
+        <customview src="cell" shaderFunc="wave" preview="shaderFunc:wave;shaderArgs:[float2:2,2;fps:60]"/>
+        <customview src="cell" shaderFunc="shake" preview="shaderFunc:shake;shaderArgs:[fps:60]"/>
+        <customview src="cell" shaderFunc="barrel" preview="shaderFunc:barrel;shaderArgs:[boundingRect]"/>
+        <customview src="cell" shaderFunc="zoomPulse" preview="shaderFunc:zoomPulse;shaderArgs:[boundingRect;float:1.0;float:2.0;fps:60]"/>
+        <customview src="cell" shaderFunc="swirl" preview="shaderFunc:swirl;shaderArgs:[boundingRect;fps:60]"/>
+        <customview src="cell" shaderFunc="ripple" preview="shaderFunc:ripple;shaderArgs:[boundingRect;fps:60]"/>
+        <customview src="cell" shaderFunc="pixelate" preview="shaderFunc:pixelate;shaderArgs:[float:5]"/>
+        <customview src="cell" shaderFunc="pixelate" preview="shaderFunc:pixelate;shaderArgs:[float:10]"/>
+        
+    </lazyvgrid>
+    </scrollview>
+    
+    <customview id="cell" shaderFunc="$shaderFunc">
+        <navigationlink destination="$shaderFunc">emboss>
+        <zstack>
+        <image resizable="" scaledToFit="" distortionEffect="$preview" >Image</image>
+        <text padding="" background="orange">$shaderFunc</text>
+        </zstack>
+        </navigationlink>
+    </customview>
+
+    <customview id="shaderArgFloat">
+        <vstack navigationTitle="$shaderFunc" onAppear="setDouble:valueFloat1=$startValue">
+        <text font="caption">$shaderConfig</text>
+        <text>$shaderFunc</text>
+        <image resizable="" scaledToFit="" distortionEffect="$shaderConfig">Image</image>
+        <text font="caption">$valueFloat1</text>
+        <slider padding="horizontal" key="valueFloat1" value="0" range="$range"></slider>
+        </vstack>
+    </customview>
+    
+    <customview id="wave" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float2:$valueFloat1,$valueFloat1]" range="from:0;to:15;type:double" startValue="6.0"/>
+
+    <customview id="zoomPulse" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float2:$valueFloat1,$valueFloat1]" range="from:0;to:15;type:double" startValue="6.0"/>
+    
+    <customview id="swirl" src="shaderArgFloat" shaderConfig="shaderFunc:$shaderFunc;shaderArgs:[float2:$valueFloat1,$valueFloat1]" range="from:0;to:15;type:double" startValue="6.0"/>
+    
+</body>
